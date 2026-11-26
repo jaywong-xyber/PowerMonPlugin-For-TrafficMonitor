@@ -1,0 +1,46 @@
+name: make-pr-branch
+
+# One-off helper: applies ci/apply-battery-fix.ps1 to a clean copy of upstream main
+# (byte-preserving, no line-ending conversion on Linux) and pushes it as a PR branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fork
+
+      - uses: actions/checkout@v4
+        with:
+          repository: AzulEterno/PowerMonPlugin-For-TrafficMonitor
+          ref: main
+          path: upstream
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Apply fix to upstream main (keep upstream version number)
+        shell: pwsh
+        run: |
+          ./fork/ci/apply-battery-fix.ps1 -Root ./upstream
+          git -C upstream checkout -- PowerMonPlugin/PowerMon.rc
+          git -C upstream --no-pager diff --stat
+          git -C upstream --no-pager diff
+
+      - name: Commit and push branch to this fork
+        shell: bash
+        working-directory: upstream
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "jaywong-xyber"
+          git config user.email "325871781+jaywong-xyber@users.noreply.github.com"
+          git commit -am "Battery Lifetime: fall back to battery driver estimate when Windows reports unknown" \
+            -m "GetSystemPowerStatus() can report BatteryLifeTime = 0xFFFFFFFF (unknown) while discharging, e.g. on Surface Laptop (Snapdragon / ARM64EC), so Battery Lifetime always showed NaN. When that happens, query IOCTL_BATTERY_QUERY_INFORMATION / BatteryEstimatedTime on the already-open battery handle, falling back to Capacity / -Rate from the existing IOCTL_BATTERY_QUERY_STATUS result. The value is lightly smoothed; NaN is still shown when no estimate is available."
+          git push "https://x-access-token:${TOKEN}@github.com/${REPO}.git" HEAD:refs/heads/fix/battery-lifetime-fallback
