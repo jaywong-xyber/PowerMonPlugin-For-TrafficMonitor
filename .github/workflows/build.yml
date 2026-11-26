@@ -20,6 +20,10 @@ jobs:
 
       - uses: microsoft/setup-msbuild@v2
 
+      - name: Apply Battery Lifetime fix (driver estimate fallback)
+        shell: pwsh
+        run: ./ci/apply-battery-fix.ps1 -Root .
+
       - name: Build PowerMonPlugin (Release ${{ matrix.platform }})
         run: >-
           msbuild TrafficMonitorPlugins.sln
@@ -34,4 +38,4 @@ jobs:
           name: PowerMonPlugin-Release-${{ matrix.platform }}
           path: |
             bin/PowerMonPlugin/Release/${{ matrix.platform }}/*.dll
-          if-no-files-found: warn
+          if-no-files-found: error
