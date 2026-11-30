@@ -171,6 +171,7 @@ int COptionsDlg::SyncWidgetWithSettingData() {
 	hw_sensor_page.SetDlgItemText(IDC_INPUT_MAX_POWER, max_power_text);
 	hw_sensor_page.CheckDlgButton(IDC_CHECK_ENABLE_POWER_FILTER, m_data.enable_power_filter);
 	hw_sensor_page.CheckDlgButton(IDC_CHECK_KEEP_LAST_VALUE, m_data.keep_last_valid_value);
+	hw_sensor_page.CheckDlgButton(IDC_CHECK_BATTERY_TIME_FALLBACK, m_data.enable_battery_time_fallback);
 	hw_sensor_page.SyncPowerFilterControls();
 
 	unit_string_page.SetDlgItemInt(IDC_INPUT_SPACING_SIZE, m_data.default_value_unit_space, FALSE);
@@ -219,6 +220,8 @@ int COptionsDlg::SyncSettingDataWithWidget() {
 	}
 	m_data.keep_last_valid_value =
 		(hw_sensor_page.IsDlgButtonChecked(IDC_CHECK_KEEP_LAST_VALUE) != 0);
+	m_data.enable_battery_time_fallback =
+		(hw_sensor_page.IsDlgButtonChecked(IDC_CHECK_BATTERY_TIME_FALLBACK) != 0);
 
 
 #if WINRT_USE_FLAG

@@ -20,6 +20,9 @@ struct SettingData
 	bool enable_power_filter = false;
 	INT64 max_plausible_power_w = 1000;
 	bool keep_last_valid_value = false;
+	// Battery Lifetime: when Windows reports the remaining time as unknown,
+	// fall back to the battery driver's estimate. Off by default.
+	bool enable_battery_time_fallback = false;
 	CString pwr_unit_str{};
 	CString electric_capacity_unit_str{};
 	CString electric_voltage_unit_str{};
@@ -42,6 +45,7 @@ struct SettingData
 		this->enable_power_filter = other.enable_power_filter;
 		this->max_plausible_power_w = other.max_plausible_power_w;
 		this->keep_last_valid_value = other.keep_last_valid_value;
+		this->enable_battery_time_fallback = other.enable_battery_time_fallback;
 
 		// Copy CString members using StrCpyNW
 		StrCpyNW(this->pwr_unit_str.GetBuffer(UNIT_STR_MAXLEN),

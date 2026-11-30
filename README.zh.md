@@ -119,6 +119,7 @@ PowerMon 的配置文件为 `PowerMonPlugin.dll.ini`，存放于 `PowerMonPlugin
 | Max Power (W) 功率过滤 | 关闭 | 勾选启用后，超过下方阈值的读数将被视为异常并过滤 |
 | 功率上限阈值 | `1000` | 合理功率上限（瓦特），有效范围 10–100000。超出范围的输入会被自动重置为 1000 |
 | Keep Last Valid Value | 关闭 | 关闭 = 无效读数显示 NaN 占位符；开启 = 保留并显示最后一次有效读数 |
+| Battery Time Fallback | 关闭 | 开启后，当 Windows 报告电池剩余时间未知时，Battery Lifetime 改用电池驱动的估算值；仍无估算时显示 NaN |
 
 该页面底部还有一个**传感器树视图**，实时显示电池、CPU、GPU 各传感器的当前采样数据，方便确认传感器是否正常工作。点击 **Refresh** 按钮可刷新传感器列表。
 
@@ -140,6 +141,9 @@ enable_gpu_monitor=0          ; 1=启用 GPU 功耗监控（仅 x64 构建有效
 enable_power_filter=0         ; 1=启用过滤，拒绝超过 max_plausible_power_w 的读数
 max_plausible_power_w=1000    ; 合理功率上限（瓦特），范围 10–100000
 keep_last_valid_value=0       ; 0=无效读数显示 NaN；1=保留上次有效值
+
+; === 电池剩余时间回退 ===
+enable_battery_time_fallback=0 ; 1=Windows 报告剩余时间未知时，改用电池驱动估算值（默认关闭）
 
 ; === 显示格式 ===
 default_value_unit_space=1             ; 数值与单位之间的空格数

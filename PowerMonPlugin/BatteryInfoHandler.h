@@ -31,6 +31,12 @@ protected:
 	INT64 _est_seconds = -1;
 	double _est_ewma = -1.0;
 
+public:
+	// Mirrors SettingData::enable_battery_time_fallback; set before each update.
+	bool enable_estimate_fallback = false;
+
+protected:
+
 
 
 
@@ -98,7 +104,7 @@ public:
 	void UpdateEstimatedTime() {
 		INT64 raw = -1;
 		const bool discharging = (_qry_result_info.PowerState & BATTERY_DISCHARGING) != 0;
-		if (discharging && _h_Battery != INVALID_HANDLE_VALUE) {
+		if (enable_estimate_fallback && discharging && _h_Battery != INVALID_HANDLE_VALUE) {
 			BATTERY_QUERY_INFORMATION bqi = { 0 };
 			bqi.BatteryTag = _qry_bws_inf.BatteryTag;
 			bqi.InformationLevel = BatteryEstimatedTime;

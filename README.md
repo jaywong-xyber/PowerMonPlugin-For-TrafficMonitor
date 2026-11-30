@@ -100,6 +100,14 @@ PowerMon reads `PowerMonPlugin.dll.ini` from the same directory as `PowerMonPlug
 - When `enable_power_filter = 1`, readings above `max_plausible_power_w` are also treated as invalid
 - Invalid readings display as NaN (default) or hold the last valid value
 
+### Battery Time Fallback
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `enable_battery_time_fallback` | `0` | `1` = when Windows reports the remaining battery time as unknown, show the battery driver's estimate instead of NaN |
+
+Some devices (e.g. Surface Laptop on Snapdragon / ARM64) report the remaining time from `GetSystemPowerStatus()` as unknown even while discharging, so **Battery Lifetime** always shows NaN. With this option on, PowerMon asks the battery driver for its own estimate (`BatteryEstimatedTime`) and, if that is unavailable, uses remaining capacity / discharge rate, lightly smoothed. Windows' value is still preferred whenever it exists, and NaN is still shown on AC power or when no estimate is available. The option can also be toggled with **Battery Time Fallback** on the hardware monitor page of the options dialog.
+
 ### Enabling CPU/GPU Monitoring
 
 Open **Options → Plugin Options → PowerMon** to enable/disable CPU and GPU power monitoring. Changes take effect immediately.

@@ -97,6 +97,7 @@ void PowerMon::DataRequired()
 		MessageBox(NULL, (const wchar_t*)wss.str().c_str(), L"Tip", MB_OK);
 	}
 
+	_bih.enable_estimate_fallback = g_data.m_setting_data.enable_battery_time_fallback;
 	int updateBatteryInfoResult = _bih.UpdateBatteryInfo();
 
 

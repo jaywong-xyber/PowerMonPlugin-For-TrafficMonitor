@@ -85,6 +85,10 @@ void CDataManager::LoadConfig(const std::wstring& config_dir)
 			(GetPrivateProfileInt(L"config", L"keep_last_valid_value",
 				0, m_config_path.c_str()) != 0);
 
+		m_setting_data.enable_battery_time_fallback =
+			(GetPrivateProfileInt(L"config", L"enable_battery_time_fallback",
+				0, m_config_path.c_str()) != 0);
+
 		::GetPrivateProfileString(L"config", L"pwr_unit_str", L"",
 			m_setting_data.pwr_unit_str.GetBuffer(UNIT_STR_MAXLEN + 1),
 			UNIT_STR_MAXLEN, m_config_path.c_str());
@@ -182,6 +186,8 @@ void CDataManager::SaveConfig() const
 			(int)(m_setting_data.max_plausible_power_w), m_config_path.c_str());
 		WritePrivateProfileInt(L"config", L"keep_last_valid_value",
 			(int)(m_setting_data.keep_last_valid_value), m_config_path.c_str());
+		WritePrivateProfileInt(L"config", L"enable_battery_time_fallback",
+			(int)(m_setting_data.enable_battery_time_fallback), m_config_path.c_str());
 
 		WritePrivateProfileString(L"config", L"pwr_unit_str",
 			m_setting_data.pwr_unit_str, m_config_path.c_str());
